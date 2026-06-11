@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسيقاتي - من نحن</title>
+
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <div class="logo-container">
+            <img src="images/logo.png" alt="موسيقاتي" class="logo-img">
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html"><img src="images/btn-home.png"></a></li>
+            <li><a href="shop.html"><img src="images/btn-shop.png"></a></li>
+            <li><a href="gifts.html"><img src="images/btn-gifts.png"></a></li>
+            <li><a href="offers.html"><img src="images/btn-offers.png"></a></li>
+            <li><a href="about.html" class="active"><img src="images/btn-about.png"></a></li>
+            <li><a href="contact.html"><img src="images/btn-contact.png"></a></li>
+        </ul>
+
+    </aside>
+
+    <main class="main-content">
+
+        <h2 id="aboutTitle">📖 من نحن - قصة وتطبيق موسيقاتي (MOSIQATI)</h2>
+
+        <div class="product-display-panel" style="line-height: 1.8; font-size: 1.15rem;">
+
+            <h3 id="aboutSubTitle" style="color: var(--accent-yellow); margin-top: 0;">
+                الرسالة والفكرة البرمجية:
+            </h3>
+
+            <p id="aboutDescText">
+                تم تصميم وتطوير تطبيق ومتجر **موسيقاتي (MOSIQATI)** كمنصة إلكترونية متكاملة وتفاعلية
+                تخدم الطلاب والمحترفين وعشاق الموسيقى في الأردن.
+                نهدف من خلال هذا المشروع البرمجي والواجهات المتقدمة إلى تسهيل عملية استكشاف الآلات
+                ومعرفة مواصفاتها الفنية الدقيقة بجانب الأسعار والكميات المتاحة ومراجعة التقييمات،
+                لتوفير بيئة تسوق آمنة وسلسة تحاكي متطلبات العصر الرقمي الحديث بكل فخر وكفاءة واعدة.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- ================= SETTINGS ================= -->
+<!-- الإعدادات -->
+<div class="settings-wrapper">
+
+    <!-- زر فتح الإعدادات -->
+    <button class="settings-toggle-btn" onclick="toggleSettingsPopup()">
+        <img src="images/settings-icon.png" alt="Settings">
+    </button>
+
+    <!-- نافذة الإعدادات -->
+    <div class="settings-popup" id="settingsPopup">
+
+        <!-- المظهر -->
+        <div class="form-field">
+            <label id="lblTheme">المظهر / Theme:</label>
+
+            <select id="themeSelect">
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+            </select>
+        </div>
+
+        <!-- حجم الخط -->
+        <div class="form-field">
+            <label id="lblFont">حجم الخط:</label>
+
+            <div class="font-size-controls">
+
+                <button type="button"
+                        class="btn-size"
+                        onclick="adjustFontSize('decrease')">
+                    ➖
+                </button>
+
+                <button type="button"
+                        class="btn-size"
+                        onclick="adjustFontSize('increase')">
+                    ➕
+                </button>
+
+            </div>
+        </div>
+
+        <!-- حجم الأزرار -->
+        <div class="form-field">
+            <label id="lblBtnSize">حجم الأزرار:</label>
+
+            <div class="font-size-controls">
+
+                <button type="button"
+                        class="btn-size"
+                        onclick="adjustBtnSize('decrease')">
+                    ➖
+                </button>
+
+                <button type="button"
+                        class="btn-size"
+                        onclick="adjustBtnSize('increase')">
+                    ➕
+                </button>
+
+            </div>
+        </div>
+
+        <!-- زر حفظ وإغلاق -->
+        <button type="button"
+                class="btn-apply-settings"
+                onclick="applySettings()">
+            حفظ وإغلاق
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

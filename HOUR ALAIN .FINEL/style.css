@@ -1,0 +1,788 @@
+
+/* ===================================================
+    🎵 موسيقاتي | تصميم احترافي كامل
+=================================================== */
+
+/* ===================================================
+   🔥 GLOBAL FONT SCALE FIX
+=================================================== */
+
+html {
+    font-size: var(--base-font-size);
+}
+
+body {
+    font-size: 1rem;
+}
+
+/* إجبار النصوص تتبع النظام */
+button,
+input,
+textarea,
+select,
+li,
+a,
+p,
+span,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-size: inherit;
+}
+
+/* ===================================================
+   🎨 VARIABLES (DARK MODE DEFAULT)
+=================================================== */
+
+:root {
+
+    /* الخلفية (Dark) */
+    --bg-main:
+        radial-gradient(circle at top,
+        rgba(170,0,0,0.35),
+        transparent 35%),
+        radial-gradient(circle at bottom,
+        rgba(255,0,0,0.12),
+        transparent 30%),
+        linear-gradient(to bottom right,
+        #000000,
+        #120000,
+        #000000);
+
+    --sidebar-bg: rgba(10,10,10,0.95);
+    --card-bg: rgba(18,18,18,0.82);
+
+    --accent-red: #b3001b;
+    --accent-red-light: #ff1e38;
+    --accent-yellow: #ffcc33;
+
+    --text-color: #ffffff;
+    --border-color: rgba(255,255,255,0.08);
+
+    --base-font-size: 16px;
+}
+
+/* ===================================================
+   ☀️ LIGHT MODE
+=================================================== */
+
+[data-theme="light"] {
+
+    --bg-main: #f5f5f5;
+    --sidebar-bg: #ffffff;
+    --card-bg: #ffffff;
+
+    --text-color: #111111;
+    --border-color: #dddddd;
+}
+
+/* ===================================================
+   🧠 PAGE BODY (FIXED)
+=================================================== */
+
+body {
+
+    background: var(--bg-main);
+
+    color: var(--text-color);
+
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    margin: 0;
+    padding: 0;
+
+    overflow-x: hidden;
+
+    transition: background 0.4s ease, color 0.3s ease;
+}
+
+/* ===================================================
+   🧱 CONTAINER
+=================================================== */
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+/* ===================================================
+   SIDEBAR
+=================================================== */
+
+.sidebar {
+    width: 190px;
+
+    background:
+    linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.98),
+    rgba(20,0,0,0.96));
+
+    padding: 30px 15px;
+
+    border-left:
+    1px solid rgba(255,255,255,0.06);
+
+    box-shadow:
+    -5px 0 30px rgba(255,0,0,0.12);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    backdrop-filter: blur(10px);
+
+    box-sizing: border-box;
+}
+
+.logo-container {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.logo-img {
+    width: 110px;
+    height: auto;
+}
+
+/* روابط القائمة */
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 18px;
+}
+
+.nav-links li {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-links a {
+    width: 100%;
+    max-width: 145px;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    transition: 0.3s ease;
+
+    display: flex;
+    justify-content: center;
+}
+
+.nav-links a img {
+    width: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+
+    transform: scale(1.06);
+
+    filter: brightness(1.08);
+
+    box-shadow:
+    0 0 15px rgba(255,0,0,0.6),
+    0 0 28px rgba(255,0,0,0.25);
+}
+
+/* ===================================================
+   MAIN CONTENT
+=================================================== */
+
+.main-content {
+    flex: 1;
+    padding: 45px;
+    box-sizing: border-box;
+}
+
+/* الكارد الرئيسي */
+.product-display-panel {
+
+    background:
+    rgba(15,15,15,0.78);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    border-radius: 22px;
+
+    padding: 35px;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+    0 0 25px rgba(255,0,0,0.12),
+    0 0 60px rgba(0,0,0,0.55);
+
+    margin-top: 30px;
+
+    text-align: center;
+}
+
+/* العنوان */
+.product-title {
+
+    color: var(--accent-yellow);
+
+    font-size: 2rem;
+
+    margin-bottom: 15px;
+
+    text-shadow:
+    0 0 12px rgba(255,204,51,0.4);
+}
+
+/* ===================================================
+   صور الآلات الموسيقية
+=================================================== */
+
+.product-large-img {
+
+    width: 30%;
+
+    max-width: 750px;
+
+    height: auto;
+
+    display: block;
+
+    margin: auto;
+
+    object-fit: contain;
+
+    border-radius: 18px;
+
+    box-shadow:
+    0 0 20px rgba(255,0,0,0.18);
+
+    transition: 0.4s ease;
+}
+
+.product-large-img:hover {
+
+    transform: scale(1.02);
+
+    box-shadow:
+    0 0 28px rgba(255,0,0,0.28);
+}
+
+/* السعر */
+.price-tag {
+
+    font-size: 1.7rem;
+
+    font-weight: bold;
+
+    color: white;
+
+    margin-bottom: 18px;
+}
+
+/* ===================================================
+   BUTTONS
+=================================================== */
+/* ===================================================
+   زر الشراء (أخضر + حجم طبيعي مثل القديم)
+=================================================== */
+
+.btn-buy-now {
+
+    background: linear-gradient(to right, #19a34a, #2ecc71);
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    padding: 12px 28px;
+
+    font-size: 1.1rem;
+    font-weight: bold;
+
+    width: auto;              /* مهم: يرجع الحجم الطبيعي */
+    display: inline-block;    /* مهم: يمنع التمدد */
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    box-shadow: 0 0 18px rgba(46,204,113,0.3);
+}
+
+/* hover */
+.btn-buy-now:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(46,204,113,0.5);
+}
+
+
+/* ===================================================
+   المودال (نموذج الشراء)
+=================================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* صندوق النموذج */
+.modal-box {
+    width: 420px;
+    background: rgba(10,20,10,0.95);
+    border: 1px solid rgba(0,255,120,0.25);
+    border-radius: 18px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,255,120,0.25);
+    animation: pop 0.3s ease;
+}
+
+/* أنيميشن */
+@keyframes pop {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* عنوان */
+.modal-box h2 {
+    color: #2ecc71;
+    margin-bottom: 15px;
+}
+
+/* الحقول */
+.modal-box input,
+.modal-box textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid rgba(0,255,120,0.2);
+    background: rgba(0,0,0,0.6);
+    color: white;
+    outline: none;
+}
+
+/* الأزرار داخل المودال */
+.modal-box button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* زر تأكيد (أخضر) */
+.modal-box button:first-of-type {
+    background: linear-gradient(to right, #19a34a, #2ecc71);
+    color: white;
+}
+
+/* زر إلغاء (أحمر) */
+.modal-box button:last-of-type {
+    background: linear-gradient(to right, #7a0000, #ff2e4d);
+    color: white;
+}
+
+/* hover للأزرار */
+.modal-box button:hover {
+    transform: scale(1.03);
+}
+
+/* ===================================================
+   INPUTS
+=================================================== */
+
+.comment-box-area textarea,
+.form-field input,
+.form-field textarea {
+
+    width: 100%;
+
+    padding: 14px;
+
+    background:
+    rgba(0,0,0,0.45);
+
+    color: white;
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    box-sizing: border-box;
+}
+
+.comment-box-area textarea:focus,
+.form-field input:focus,
+.form-field textarea:focus {
+
+    border-color:
+    rgba(255,0,0,0.35);
+
+    box-shadow:
+    0 0 10px rgba(255,0,0,0.18);
+}
+
+/* ===================================================
+   STARS
+=================================================== */
+
+.stars-container span {
+
+    font-size: 1.8rem;
+
+    color: #555;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.stars-container span:hover,
+.stars-container span.selected {
+
+    color: var(--accent-yellow);
+
+    text-shadow:
+    0 0 10px rgba(255,204,51,0.5);
+}
+
+/* ===================================================
+   SETTINGS
+=================================================== */
+
+.settings-wrapper {
+
+    position: fixed;
+
+    bottom: 25px;
+
+    left: 25px;
+
+    z-index: 6000;
+}
+
+/* زر الترس */
+.settings-toggle-btn {
+
+    width: 65px;
+
+    height: 65px;
+
+    border-radius: 50%;
+
+    border:
+    2px solid var(--accent-yellow);
+
+    background:
+    rgba(18,18,18,0.92);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    padding: 0;
+
+    transition: 0.3s;
+
+    box-shadow:
+    0 0 15px rgba(255,204,51,0.25);
+}
+
+.settings-toggle-btn:hover {
+
+    transform: scale(1.08);
+
+    box-shadow:
+    0 0 20px rgba(255,204,51,0.45),
+    0 0 35px rgba(255,0,0,0.2);
+}
+
+/* صورة الترس */
+.settings-toggle-btn img {
+
+    width: 30px;
+
+    height: 30px;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+/* ===================================================
+   نافذة الإعدادات
+=================================================== */
+
+.settings-popup {
+
+    display: none;
+
+    position: absolute;
+
+    bottom: 85px;
+
+    left: 0;
+
+    width: 260px;
+
+    padding: 25px;
+
+    border-radius: 18px;
+
+    background:
+    rgba(18,18,18,0.94);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+    0 0 25px rgba(255,0,0,0.15),
+    0 0 45px rgba(0,0,0,0.5);
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+/* عنوان كل خيار */
+.settings-popup label {
+
+    color: white;
+
+    font-size: 1rem;
+
+    margin-bottom: 6px;
+
+    display: block;
+}
+
+/* القوائم داخل الإعدادات */
+.settings-popup select {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    background: rgba(0,0,0,0.45);
+
+    color: white;
+
+    font-size: 1rem;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.settings-popup select:focus {
+
+    border-color: rgba(255,0,0,0.4);
+
+    box-shadow:
+    0 0 12px rgba(255,0,0,0.25);
+}
+
+/* زر حفظ الإعدادات */
+.btn-apply-settings {
+
+    width: 100%;
+
+    background:
+    linear-gradient(
+    to right,
+    #8b0000,
+    #ff1e38);
+
+    color: white;
+
+    border: none;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    font-size: 1rem;
+
+    margin-top: 10px;
+
+    transition: 0.3s;
+
+    box-shadow:
+    0 0 18px rgba(255,0,0,0.35);
+}
+
+.btn-apply-settings:hover {
+
+    transform: scale(1.03);
+
+    box-shadow:
+    0 0 25px rgba(255,0,0,0.5);
+}
+
+/* ===================================================
+   SOCIAL ICONS
+=================================================== */
+
+.footer-social-icons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    margin-top: 40px;
+}
+
+.social-circle-btn {
+
+    width: 55px;
+
+    height: 55px;
+
+    border-radius: 50%;
+
+    border:
+    2px solid var(--accent-yellow);
+
+    background:
+    rgba(20,20,20,0.85);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition: 0.3s;
+}
+
+.social-circle-btn:hover {
+
+    background:
+    var(--accent-red);
+
+    transform: translateY(-4px);
+
+    box-shadow:
+    0 0 18px rgba(255,0,0,0.4);
+}
+.social-circle-btn img {
+
+    width: 28px;
+
+    height: 28px;
+}
+/* ===================================================
+   📱 RESPONSIVE DESIGN (كل الأجهزة)
+=================================================== */
+
+/* تابلت */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 160px;
+        padding: 20px 10px;
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+
+    .product-large-img {
+        width: 60%;
+    }
+}
+
+/* موبايل */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .nav-links {
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .product-large-img {
+        width: 90%;
+    }
+
+    .product-display-panel {
+        padding: 20px;
+    }
+}
+
+/* موبايل صغير */
+@media (max-width: 480px) {
+    .product-title {
+        font-size: 1.3rem;
+    }
+
+    .btn-buy-now {
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+
+    .settings-toggle-btn {
+        width: 55px;
+        height: 55px;
+    }
+}
